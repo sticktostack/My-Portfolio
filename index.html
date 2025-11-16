@@ -1,0 +1,2291 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><circle cx='50' cy='50' r='45' fill='%232d2d5e'/><text x='50' y='68' font-family='Arial' font-size='60' font-weight='bold' text-anchor='middle' fill='%23d4af37'>R</text></svg>">
+    <title>Rajdeep Deb Roy - Full-Stack Developer & Digital Creator</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700;900&family=Lora:wght@400;500;600&display=swap"
+        rel="stylesheet">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.9.1/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.9.1/ScrollTrigger.min.js"></script>
+    <style>
+        /* ===== CSS VARIABLES ===== */
+        :root {
+            --bg-dark: #0a0a0a;
+            --bg-light: #f5f3ef;
+            --gold: #d4af37;
+            --purple: #8f5eff;
+            --text-light: #e8e6e3;
+            --text-dark: #1a1a1a;
+            --parchment: #f5e8c8;
+            --transition: all 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Lora', serif;
+            background-color: var(--bg-dark);
+            color: var(--text-light);
+            overflow-x: hidden;
+            transition: var(--transition);
+            cursor: auto;
+        }
+
+        body.light-mode {
+            background-color: var(--bg-light);
+            color: var(--text-dark);
+        }
+
+        /* ===== CUSTOM CURSOR ===== */
+        .cursor {
+            position: fixed;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: radial-gradient(circle, var(--gold) 100%, transparent 70%);
+            pointer-events: none;
+            z-index: 9999;
+            mix-blend-mode: difference;
+            transition: transform 0.1s ease, opacity 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+            opacity: 0;
+        }
+
+        .cursor-trail {
+            position: fixed;
+            width: 18px;
+            height: 18px;
+            border-radius: 50%;
+            background: var(--purple);
+            pointer-events: none;
+            z-index: 9998;
+            opacity: 0;
+            transition: transform 0.15s ease, opacity 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+
+        /* Show cursor only in hero section */
+        body.hero-cursor .cursor,
+        body.hero-cursor .cursor-trail {
+            opacity: 1;
+        }
+
+        body.hero-cursor {
+            cursor: none;
+        }
+
+        /* Ensure all links are clickable */
+        a, .hero-cta, .theme-toggle, .music-toggle, .social-link, .footer-nav-link, .project-link {
+            cursor: pointer !important;
+            position: relative;
+            z-index: 10;
+        }
+
+        /* Override cursor hiding for clickable elements */
+        body.hero-cursor a,
+        body.hero-cursor .hero-cta,
+        body.hero-cursor .theme-toggle,
+        body.hero-cursor .music-toggle,
+        body.hero-cursor .social-link,
+        body.hero-cursor .footer-nav-link,
+        body.hero-cursor .project-link {
+            cursor: pointer !important;
+        }
+
+        /* ===== MAGICAL SCROLLBAR ===== */
+        ::-webkit-scrollbar {
+            width: 14px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: linear-gradient(180deg,
+                    rgba(10, 10, 10, 0.9) 0%,
+                    rgba(26, 26, 46, 0.8) 50%,
+                    rgba(10, 10, 10, 0.9) 100%);
+            backdrop-filter: blur(15px);
+            border-left: 1px solid rgba(212, 175, 55, 0.2);
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: linear-gradient(180deg,
+                    var(--gold) 0%,
+                    #ff6b6b 25%,
+                    var(--purple) 50%,
+                    #4ecdc4 75%,
+                    var(--gold) 100%);
+            border-radius: 12px;
+            border: 2px solid rgba(10, 10, 10, 0.9);
+            box-shadow:
+                0 0 10px rgba(212, 175, 55, 0.6),
+                inset 0 0 10px rgba(255, 255, 255, 0.3);
+            background-size: 100% 200%;
+            animation: scrollbarGlow 3s ease-in-out infinite;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: linear-gradient(180deg,
+                    var(--purple) 0%,
+                    #ff6b6b 25%,
+                    var(--gold) 50%,
+                    #4ecdc4 75%,
+                    var(--purple) 100%);
+            box-shadow:
+                0 0 20px rgba(212, 175, 55, 0.8),
+                inset 0 0 15px rgba(255, 255, 255, 0.5);
+            animation-duration: 1.5s;
+        }
+
+        @keyframes scrollbarGlow {
+
+            0%,
+            100% {
+                box-shadow:
+                    0 0 10px rgba(212, 175, 55, 0.6),
+                    inset 0 0 10px rgba(255, 255, 255, 0.3);
+            }
+
+            50% {
+                box-shadow:
+                    0 0 15px rgba(212, 175, 55, 0.8),
+                    inset 0 0 15px rgba(255, 255, 255, 0.5);
+            }
+        }
+
+        /* Firefox Support */
+        * {
+            scrollbar-width: thin;
+            scrollbar-color: var(--gold) rgba(10, 10, 10, 0.9);
+        }
+
+        /* Light Mode Scrollbar */
+        body.light-mode ::-webkit-scrollbar-track {
+            background: linear-gradient(180deg,
+                    rgba(245, 243, 239, 0.9) 0%,
+                    rgba(230, 226, 214, 0.8) 50%,
+                    rgba(245, 243, 239, 0.9) 100%);
+            border-left: 1px solid rgba(212, 175, 55, 0.3);
+        }
+
+        body.light-mode ::-webkit-scrollbar-thumb {
+            border: 2px solid rgba(245, 243, 239, 0.9);
+        }
+
+        body.light-mode * {
+            scrollbar-color: var(--gold) rgba(245, 243, 239, 0.9);
+        }
+
+        /* ===== HEADER & NAVIGATION ===== */
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            padding: 1.5rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 1000;
+            background: rgba(10, 10, 10, 0.8);
+            backdrop-filter: blur(10px);
+            transition: var(--transition);
+        }
+
+        body.light-mode header {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(15px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .logo {
+            font-family: 'Cinzel Decorative', cursive;
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--gold);
+            text-shadow: 0 0 10px rgba(212, 175, 55, 0.5);
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        nav a {
+            color: var(--text-light);
+            text-decoration: none;
+            font-weight: 500;
+            position: relative;
+            padding: 0.5rem 0;
+            transition: var(--transition);
+        }
+
+        body.light-mode nav a {
+            color: var(--text-dark);
+        }
+
+        nav a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--gold);
+            transition: width 0.3s ease;
+        }
+
+        nav a:hover {
+            color: var(--gold);
+        }
+
+        nav a:hover::after {
+            width: 100%;
+        }
+
+        .theme-toggle {
+            background: transparent;
+            border: 1px solid var(--gold);
+            color: var(--gold);
+            padding: 0.5rem 1rem;
+            border-radius: 30px;
+            font-family: 'Cinzel Decorative', cursive;
+            cursor: pointer;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .theme-toggle:hover {
+            background: rgba(212, 175, 55, 0.1);
+            box-shadow: 0 0 15px rgba(212, 175, 55, 0.3);
+        }
+
+        /* ===== SECTIONS ===== */
+        section {
+            min-height: 100vh;
+            padding: 6rem 2rem 2rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .section-title {
+            font-family: 'Cinzel Decorative', cursive;
+            font-size: 3rem;
+            margin-bottom: 3rem;
+            text-align: center;
+            position: relative;
+            color: var(--gold);
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100px;
+            height: 3px;
+            background: linear-gradient(90deg, transparent, var(--gold), transparent);
+        }
+
+        /* ===== HERO SECTION ===== */
+        #hero {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            position: relative;
+        }
+
+        .hero-content {
+            max-width: 800px;
+            z-index: 10;
+        }
+
+        .hero-title {
+            font-family: 'Cinzel Decorative', cursive;
+            font-size: 3rem;
+            margin-bottom: 1.5rem;
+            color: var(--gold);
+            text-shadow: 0 0 20px rgba(212, 175, 55, 0.7);
+            opacity: 0;
+        }
+
+        .hero-subtitle {
+            font-size: 1.5rem;
+            margin-bottom: 2rem;
+            color: var(--text-light);
+            opacity: 0;
+        }
+
+        body.light-mode .hero-subtitle {
+            color: #fff;
+        }
+
+        .hero-cta {
+            display: inline-block;
+            padding: 1rem 2rem;
+            background: transparent;
+            border: 2px solid var(--gold);
+            color: var(--gold);
+            font-family: 'Cinzel Decorative', cursive;
+            font-size: 1.2rem;
+            border-radius: 30px;
+            text-decoration: none;
+            transition: var(--transition);
+            opacity: 0;
+        }
+
+        .hero-cta:hover {
+            background: rgba(212, 175, 55, 0.5);
+            box-shadow: 0 0 20px rgba(253, 204, 44, 0.995);
+            transform: translateY(-5px);
+            color: #e8e6e3;
+        }
+
+        /* ===== ABOUT SECTION ===== */
+        #about {
+            background: rgba(10, 10, 10, 0.7);
+        }
+
+        body.light-mode #about {
+            background: rgba(245, 243, 239, 0.7);
+        }
+
+        .about-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            max-width: 1200px;
+            margin: 0 auto;
+            align-items: center;
+        }
+
+        .about-text {
+            font-size: 1.1rem;
+            line-height: 1.8;
+            opacity: 0;
+        }
+
+        .about-image {
+            position: relative;
+            opacity: 0;
+        }
+
+        .image-frame {
+            width: 100%;
+            height: 650px;
+            /* border: 3px solid var(--gold); */
+            border-radius: 10px;
+            position: relative;
+            overflow: hidden;
+            /* box-shadow: 0 0 30px rgba(212, 175, 55, 0.3); */
+        }
+
+        .image-frame::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(45deg, transparent, rgba(212, 175, 55, 0.1), transparent);
+            z-index: 1;
+        }
+.placeholder-image {
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(135deg, var(--bg-dark), #1a1a2e);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-family: 'Cinzel Decorative', cursive;
+    color: var(--gold);
+    font-size: 1.5rem;
+    overflow: hidden; /* Add this to prevent image overflow */
+}
+
+.placeholder-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover; /* This ensures the image covers the container */
+    object-position: center; /* Centers the image */
+    transition: transform 0.3s ease; /* Optional: adds a hover effect */
+}
+
+        body.light-mode .placeholder-image {
+    background: linear-gradient(135deg, var(--bg-light), #e6e2d6);
+}
+
+/* Optional: Add a hover effect for the image */
+.placeholder-image:hover img {
+    transform: scale(1.05); /* Slight zoom on hover */
+}
+
+        /* ===== MAGICAL ACHIEVEMENT BOXES ===== */
+        .achievement-boxes {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+
+        .achievement-box {
+            background: linear-gradient(135deg, rgba(212, 175, 55, 0.1), rgba(143, 94, 255, 0.1));
+            border: 2px solid var(--gold);
+            border-radius: 15px;
+            padding: 1.5rem;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+            backdrop-filter: blur(10px);
+            box-shadow: 0 8px 32px rgba(212, 175, 55, 0.2);
+            transition: all 0.3s ease;
+            opacity: 0;
+            transform: translateY(30px);
+        }
+
+        .achievement-box::before {
+            content: '';
+            position: absolute;
+            top: -2px;
+            left: -2px;
+            right: -2px;
+            bottom: -2px;
+            /* background: linear-gradient(45deg, var(--gold), var(--purple), var(--gold)); */
+            border-radius: 16px;
+            z-index: -1;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .achievement-box:hover::before {
+            opacity: 1;
+        }
+
+        .achievement-box:hover {
+            cursor: pointer;
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(212, 175, 55, 0.4);
+        }
+
+        .achievement-number {
+            font-family: 'Cinzel Decorative', cursive;
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--gold);
+            margin-bottom: 0.5rem;
+            text-shadow: 0 0 10px rgba(212, 175, 55, 0.5);
+        }
+
+        .achievement-text {
+            font-size: 0.9rem;
+            color: var(--text-light);
+            line-height: 1.4;
+        }
+
+        body.light-mode .achievement-text {
+            color: var(--text-dark);
+        }
+
+        .tech-carousel {
+            margin-top: 0.5rem;
+            height: 30px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .tech-item {
+            position: absolute;
+            width: 100%;
+            text-align: center;
+            font-size: 0.8rem;
+            font-weight: 600;
+            color: var(--gold);
+            opacity: 0;
+            transform: translateY(20px);
+            transition: all 0.8s ease;
+        }
+
+        .tech-item.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* ===== SKILLS SECTION ===== */
+        #skills {
+            background: rgba(10, 10, 10, 0.8);
+        }
+
+        body.light-mode #skills {
+            background: rgba(245, 243, 239, 0.8);
+        }
+
+        .skills-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .skill-card {
+            background: rgba(20, 20, 20, 0.7);
+            border: 1px solid rgba(212, 175, 55, 0.3);
+            border-radius: 10px;
+            padding: 2rem;
+            text-align: center;
+            transition: var(--transition);
+            opacity: 0;
+            transform: translateY(50px);
+            position: relative;
+            overflow: hidden;
+        }
+
+        body.light-mode .skill-card {
+            background: rgba(255, 255, 255, 0.7);
+            border: 1px solid rgba(212, 175, 55, 0.5);
+        }
+
+        .skill-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(212, 175, 55, 0.1), transparent);
+            transition: left 0.7s ease;
+        }
+
+        .skill-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 10px 30px rgba(212, 175, 55, 0.2);
+            border-color: var(--gold);
+        }
+
+        .skill-card:hover::before {
+            left: 100%;
+        }
+
+        .skill-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            color: var(--gold);
+        }
+
+        .skill-name {
+            font-family: 'Cinzel Decorative', cursive;
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            color: var(--gold);
+        }
+
+        .skill-description {
+            font-size: 0.9rem;
+            line-height: 1.6;
+        }
+
+        /* ===== FLOATING TECH ICONS ===== */
+        .floating-icons-container {
+            grid-column: 1 / -1;
+            position: relative;
+            height: 250px;
+            margin-top: -5rem;
+        }
+
+        .tech-icon {
+            position: absolute !important;
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            filter: drop-shadow(0 0 10px rgba(212, 175, 55, 0.5));
+            transition: all 0.3s ease;
+            border-radius: 10px;
+            background: rgba(212, 175, 55, 0.1);
+            padding: 5px;
+            transform: scale(0);
+        }
+
+        .tech-icon:hover {
+            transform: scale(1.2);
+            filter: drop-shadow(0 0 15px rgba(212, 175, 55, 0.8));
+            background: rgba(212, 175, 55, 0.2);
+        }
+
+        .tech-icon img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+        }
+
+        /* ===== PROJECTS SECTION ===== */
+        #projects {
+            background: rgba(10, 10, 10, 0.9);
+        }
+
+        body.light-mode #projects {
+            background: rgba(245, 243, 239, 0.9);
+        }
+
+        .projects-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .project-card {
+            background: rgba(20, 20, 20, 0.7);
+            border-radius: 10px;
+            overflow: hidden;
+            transition: var(--transition);
+            opacity: 0;
+            transform: translateY(50px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+        }
+
+        body.light-mode .project-card {
+            background: rgba(255, 255, 255, 0.7);
+        }
+
+        .project-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(212, 175, 55, 0.3);
+        }
+
+        .project-image {
+            width: 100%;
+            height: 300px;
+            border-radius: 12px;
+            overflow: hidden;
+            background: #f8f9fa;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            /* Adds some spacing */
+        }
+
+        #picnovass {
+            max-width: 100%;
+            max-height: 100%;
+            object-fit: cover;
+            /* Shows entire image without cropping */
+        }
+
+        #dashboardss {
+            max-width: 100%;
+            max-height: 100%;
+            object-fit: contain;
+            /* Shows entire image without cropping */
+        }
+
+        #ctpss {
+            max-width: 100%;
+            max-height: 100%;
+            object-fit: contain;
+            /* Shows entire image without cropping */
+        }
+
+        body.light-mode .project-image {
+            background: linear-gradient(135deg, #e6e2d6, #d5d1c5);
+        }
+
+        .project-image::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(45deg, transparent, rgba(212, 175, 55, 0.1), transparent);
+            z-index: 1;
+        }
+
+        .project-icon {
+            font-size: 4rem;
+            color: var(--gold);
+            z-index: 2;
+        }
+
+        .project-content {
+            padding: 1.5rem;
+        }
+
+        .project-title {
+            font-family: 'Cinzel Decorative', cursive;
+            font-size: 1.5rem;
+            margin-bottom: 0.5rem;
+            color: var(--gold);
+        }
+
+        .project-description {
+            font-size: 0.9rem;
+            line-height: 1.6;
+            margin-bottom: 1rem;
+        }
+
+        .project-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .project-tag {
+            background: rgba(212, 175, 55, 0.1);
+            color: var(--gold);
+            padding: 0.3rem 0.8rem;
+            border-radius: 20px;
+            font-size: 0.8rem;
+        }
+
+        .project-link {
+            display: inline-block;
+            color: var(--purple);
+            text-decoration: none;
+            font-weight: 600;
+            transition: var(--transition);
+            cursor: pointer !important;
+        }
+
+        .project-link:hover {
+            color: var(--gold);
+            text-shadow: 0 0 10px rgba(212, 175, 55, 0.5);
+        }
+
+        /* ===== CONTACT SECTION ===== */
+        #contact {
+            background: rgba(10, 10, 10, 0.95);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+        }
+
+        body.light-mode #contact {
+            background: rgba(245, 243, 239, 0.95);
+        }
+
+        .contact-content {
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .contact-text {
+            font-size: 1.1rem;
+            line-height: 1.8;
+            margin-bottom: 2rem;
+            opacity: 0;
+        }
+
+        .contact-form {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+            width: 100%;
+            max-width: 500px;
+            margin: 0 auto;
+            opacity: 0;
+        }
+
+        .form-group {
+            position: relative;
+        }
+
+        .form-input,
+        .form-textarea {
+            width: 100%;
+            padding: 1rem;
+            background: rgba(20, 20, 20, 0.7);
+            border: 1px solid rgba(212, 175, 55, 0.3);
+            border-radius: 5px;
+            color: var(--text-light);
+            font-family: 'Lora', serif;
+            transition: var(--transition);
+        }
+
+        body.light-mode .form-input,
+        body.light-mode .form-textarea {
+            background: rgba(255, 255, 255, 0.7);
+            color: var(--text-dark);
+            border: 1px solid rgba(212, 175, 55, 0.5);
+        }
+
+        .form-input:focus,
+        .form-textarea:focus {
+            outline: none;
+            border-color: var(--gold);
+            box-shadow: 0 0 10px rgba(212, 175, 55, 0.3);
+        }
+
+        .form-label {
+            position: absolute;
+            top: 1rem;
+            left: 1rem;
+            color: var(--text-light);
+            transition: var(--transition);
+            pointer-events: none;
+        }
+
+        body.light-mode .form-label {
+            color: var(--text-dark);
+        }
+
+        .form-input:focus+.form-label,
+        .form-input:not(:placeholder-shown)+.form-label,
+        .form-textarea:focus+.form-label,
+        .form-textarea:not(:placeholder-shown)+.form-label {
+            top: -0.5rem;
+            left: 0.5rem;
+            font-size: 0.8rem;
+            background: var(--bg-dark);
+            padding: 0 0.5rem;
+            color: var(--gold);
+        }
+
+        body.light-mode .form-input:focus+.form-label,
+        body.light-mode .form-input:not(:placeholder-shown)+.form-label,
+        body.light-mode .form-textarea:focus+.form-label,
+        body.light-mode .form-textarea:not(:placeholder-shown)+.form-label {
+            background: var(--bg-light);
+        }
+
+        .submit-btn {
+            padding: 1rem 2rem;
+            background: transparent;
+            border: 2px solid var(--gold);
+            color: var(--gold);
+            font-family: 'Cinzel Decorative', cursive;
+            font-size: 1.1rem;
+            border-radius: 30px;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .submit-btn:hover {
+            background: rgba(212, 175, 55, 0.1);
+            box-shadow: 0 0 20px rgba(212, 175, 55, 0.5);
+        }
+
+        /* ===== FOOTER ===== */
+        /* Professional Footer Styles */
+        footer {
+            background: linear-gradient(135deg, #1a1a1a 0%, #2d2d2d 100%);
+            padding: 3rem 2rem 1.5rem;
+            border-top: 1px solid #333;
+        }
+
+        body.light-mode footer {
+            background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+            border-top: 1px solid #dee2e6;
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .footer-main {
+            display: grid;
+            grid-template-columns: 1fr 2fr;
+            gap: 3rem;
+            margin-bottom: 2rem;
+        }
+
+        .footer-info h3 {
+            color: var(--gold);
+            font-family: 'Cinzel Decorative', cursive;
+            font-size: 1.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .footer-info p {
+            color: var(--text-light);
+            line-height: 1.6;
+            margin-bottom: 0.5rem;
+        }
+
+        body.light-mode .footer-info p {
+            color: var(--text-dark);
+        }
+
+        .footer-links {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+        }
+
+        .link-group h4 {
+            color: var(--gold);
+            font-family: 'Cinzel Decorative', cursive;
+            font-size: 1.1rem;
+            margin-bottom: 1rem;
+            border-bottom: 2px solid var(--gold);
+            padding-bottom: 0.5rem;
+            display: inline-block;
+        }
+
+        /* Social Links */
+        .social-links {
+            display: flex;
+            flex-direction: column;
+            gap: 0.8rem;
+        }
+
+        .social-link {
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+            color: var(--text-light);
+            text-decoration: none;
+            transition: var(--transition);
+            padding: 0.5rem;
+            border-radius: 6px;
+        }
+
+        body.light-mode .social-link {
+            color: var(--text-dark);
+        }
+
+        .social-link:hover {
+            background: rgba(212, 175, 55, 0.1);
+            transform: translateX(5px);
+            color: var(--gold);
+        }
+
+        #githublogo {
+            filter: brightness(0) invert(1);
+        }
+
+        .social-link img {
+            width: 20px;
+            height: 20px;
+            transition: var(--transition);
+        }
+
+        body.light-mode #githublogo {
+            filter: brightness(0) invert(0);
+        }
+
+        .social-link:hover img {
+            transform: scale(1.1);
+        }
+
+        /* Navigation Links */
+        .footer-nav-link {
+            display: block;
+            color: var(--text-light);
+            text-decoration: none;
+            margin-bottom: 0.5rem;
+            transition: var(--transition);
+            padding: 0.3rem 0;
+        }
+
+        body.light-mode .footer-nav-link {
+            color: var(--text-dark);
+        }
+
+
+
+        .footer-nav-link:hover {
+            color: var(--gold);
+            transform: translateX(5px);
+        }
+
+        /* Footer Bottom */
+        .footer-bottom {
+            border-top: 1px solid #444;
+            padding-top: 1.5rem;
+            text-align: center;
+        }
+
+        body.light-mode .footer-bottom {
+            border-top: 1px solid #dee2e6;
+        }
+
+        .professional-tagline {
+            margin-bottom: 1rem;
+        }
+
+        .professional-tagline p {
+            color: var(--text-light);
+            font-style: italic;
+            font-size: 1.1rem;
+            margin-bottom: 0.5rem;
+        }
+
+        body.light-mode .professional-tagline p {
+            color: var(--text-dark);
+        }
+
+        .copyright p {
+            color: var(--text-light);
+            font-size: 0.9rem;
+            opacity: 0.8;
+        }
+
+        body.light-mode .copyright p {
+            color: var(--text-dark);
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .footer-main {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+
+            .footer-links {
+                grid-template-columns: 1fr;
+                gap: 1.5rem;
+            }
+
+            footer {
+                padding: 2rem 1rem 1rem;
+            }
+        }
+
+        /* ===== THREE.JS CANVAS ===== */
+        #magic-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            pointer-events: none;
+        }
+
+        /* ===== MUSIC TOGGLE ===== */
+        .music-toggle {
+            position: fixed;
+            bottom: 2rem;
+            right: 2rem;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: rgba(10, 10, 10, 0.7);
+            border: 1px solid var(--gold);
+            color: var(--gold);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            cursor: pointer;
+            z-index: 1000;
+            transition: var(--transition);
+        }
+
+        body.light-mode .music-toggle {
+            background: rgba(245, 243, 239, 0.7);
+        }
+
+        .music-toggle:hover {
+            background: rgba(212, 175, 55, 0.1);
+            box-shadow: 0 0 15px rgba(212, 175, 55, 0.5);
+        }
+
+        /* ===== SCROLL PROGRESS BAR ===== */
+        .scroll-progress {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 0%;
+            height: 4px;
+            background: linear-gradient(90deg,
+                    var(--gold),
+                    var(--purple),
+                    #ff6b6b,
+                    var(--gold));
+            z-index: 1001;
+            transition: width 0.1s ease;
+            box-shadow: 0 0 10px rgba(212, 175, 55, 0.5);
+        }
+
+        /* ===== RESPONSIVE DESIGN ===== */
+        @media (max-width: 768px) {
+            .hero-title {
+                font-size: 2.5rem;
+            }
+
+            .hero-subtitle {
+                font-size: 1.2rem;
+            }
+
+            .about-content {
+                grid-template-columns: 1fr;
+            }
+
+            .achievement-boxes {
+                grid-template-columns: 1fr;
+                gap: 1rem;
+            }
+
+            .skills-container,
+            .projects-container {
+                grid-template-columns: 1fr;
+            }
+
+            .floating-icons-container {
+                height: 200px;
+            }
+
+            .tech-icon {
+                width: 40px;
+                height: 40px;
+            }
+
+            nav ul {
+                display: none;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- ===== CUSTOM CURSOR ===== -->
+    <div class="cursor"></div>
+    <div class="cursor-trail"></div>
+
+    <!-- ===== SCROLL PROGRESS BAR ===== -->
+    <div class="scroll-progress"></div>
+
+    <!-- ===== HEADER ===== -->
+    <header>
+        <div class="logo">Raj<span></span></div>
+        <nav>
+            <ul>
+                <li><a href="#hero">Home</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#skills">Skills</a></li>
+                <li><a href="#projects">Projects</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </nav>
+        <button class="theme-toggle" id="themeToggle">
+            <span class="theme-icon">Lumos</span>
+        </button>
+    </header>
+
+    <!-- ===== HERO SECTION ===== -->
+    <section id="hero">
+        <div class="hero-content">
+            <h1 class="hero-title" id="animated-title">The Magic Begins</h1>
+            <p class="hero-subtitle"><span style="font-weight: 900;">Full-Stack</span> <span
+                    style="color: #d4af37;">Digital</span> <span style="">Wizard</span></p>
+            <a href="#about" class="hero-cta">Discover the Magic</a>
+        </div>
+    </section>
+
+    <!-- ===== ABOUT SECTION ===== -->
+    <section id="about">
+        <h2 class="section-title">The Wizard</h2>
+        <div class="about-content">
+            <div class="about-text">
+                <p>Computer Science student and Full-Stack Developer with 4+ years building performance-driven web
+                    applications. With 40+ projects, game development experience, and hackathon participation, I've
+                    developed strong problem-solving and collaboration skills.</p>
+
+                <p>Skilled in JavaScript, React, Node.js, and Three.js, I create stunning 3D experiences that don't just
+                    function—they mesmerize and capture attention, exactly as this portfolio has captured yours.</p>
+
+                <p>Driven by continuous learning and innovation, I'm passionate about pushing web development boundaries
+                    and crafting memorable digital experiences.</p>
+
+                <!-- ===== MAGICAL ACHIEVEMENT BOXES ===== -->
+                <div class="achievement-boxes">
+                    <div class="achievement-box" id="experience-box">
+                        <div class="achievement-number" id="experience-count">0</div>
+                        <div class="achievement-text">Years of Coding Experience</div>
+                    </div>
+                    <div class="achievement-box" id="repos-box">
+                        <div class="achievement-number" id="repos-count">0</div>
+                        <div class="achievement-text">Git Repositories Filled with Spells</div>
+                    </div>
+                    <div class="achievement-box" id="tech-box">
+                        <div class="achievement-number">20+</div>
+                        <div class="achievement-text">Web Technologies Mastered</div>
+                        <div class="tech-carousel" id="tech-carousel">
+                            <div class="tech-item active">JavaScript</div>
+                            <div class="tech-item">Python</div>
+                            <div class="tech-item">MongoDB</div>
+                            <div class="tech-item">Node.js</div>
+                            <div class="tech-item">Three.js</div>
+                            <div class="tech-item">GSAP</div>
+                            <div class="tech-item">React</div>
+                            <div class="tech-item">Express.js</div>
+                            <div class="tech-item">Tailwind</div>
+                            <div class="tech-item">TypeScript</div>
+                            <div class="tech-item">Github</div>
+                            <div class="tech-item">Netlify</div>
+                            <div class="tech-item">EJS</div>
+                            <div class="tech-item">Multer</div>
+                            <div class="tech-item">Next.js</div>
+                            <div class="tech-item">Git</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="about-image">
+                <div class="image-frame">
+                    <div class="placeholder-image"><img src="potrait.jpg" alt=""></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== SKILLS SECTION ===== -->
+    <section id="skills">
+        <h2 class="section-title">My Spellbook</h2>
+        <div class="skills-container">
+            <div class="skill-card">
+                <div class="skill-icon">⚡</div>
+                <h3 class="skill-name">Frontend</h3>
+                <p class="skill-description">HTML5, CSS3, JavaScript, React, Vue.js, and responsive design principles to
+                    create enchanting user interfaces.</p>
+            </div>
+            <div class="skill-card">
+                <div class="skill-icon">🔮</div>
+                <h3 class="skill-name">Backend</h3>
+                <p class="skill-description">Node.js, Python, PHP, databases, and server architecture to power magical
+                    applications behind the scenes.</p>
+            </div>
+            <div class="skill-card">
+                <div class="skill-icon">✨</div>
+                <h3 class="skill-name">Animation Sorcery</h3>
+                <p class="skill-description">GSAP, Three.js, and CSS animations to bring websites to life with
+                    captivating visual effects.</p>
+            </div>
+            <div class="skill-card">
+                <div class="skill-icon">🧪</div>
+                <h3 class="skill-name">Other Spells</h3>
+                <p class="skill-description">Problem-solving, debugging, and optimization techniques to create efficient
+                    and effective solutions.</p>
+            </div>
+
+            <!-- ===== FLOATING TECH ICONS ===== -->
+            <div class="floating-icons-container">
+                <!-- Tech icons positioned with inline styles for precise placement -->
+
+                <div class="tech-icon" data-tech="fastapi" style="left: 8%; top: 85%;">
+                    <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/fastapi/fastapi-original.svg"
+                        alt="FastAPI">
+                </div>
+
+                <div class="tech-icon" data-tech="canva" style="left: 50%; top: 70%;">
+                    <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/canva/canva-original.svg"
+                        alt="Canva">
+                </div>
+
+                <div class="tech-icon" data-tech="vscode" style="left: 85%; top: 60%;">
+                    <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/vscode/vscode-original.svg"
+                        alt="VS Code">
+                </div>
+
+                <div class="tech-icon" data-tech="html" style="left: 5%; top: 10%;">
+                    <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/html5/html5-original.svg"
+                        alt="HTML5">
+                </div>
+
+                <div class="tech-icon" data-tech="tailwind" style="left: 40%; top: 80%;">
+                    <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/tailwindcss/tailwindcss-original.svg"
+                        alt="Tailwind CSS">
+                </div>
+
+                <div class="tech-icon" data-tech="figma" style="left: 65%; top: 78%;">
+                    <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/figma/figma-original.svg"
+                        alt="Figma">
+                </div>
+
+                <div class="tech-icon" data-tech="css" style="left: 25%; top: 5%;">
+                    <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/css3/css3-original.svg"
+                        alt="CSS3">
+                </div>
+                <div class="tech-icon" data-tech="js" style="left: 45%; top: 15%;">
+                    <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/javascript/javascript-original.svg"
+                        alt="JavaScript">
+                </div>
+                <div class="tech-icon" data-tech="react" style="left: 65%; top: 8%;">
+                    <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/react/react-original.svg"
+                        alt="React">
+                </div>
+                <div class="tech-icon" data-tech="gsap" style="left: 85%; top: 12%;">
+                    <img src="https://gsap.com/_img/codepen/gsap-og-1200x630.jpg" alt="GSAP">
+                </div>
+                <div class="tech-icon" data-tech="threejs" style="left: 10%; top: 35%;">
+                    <img src="https://threejs.org/files/threejs-logo.svg" alt="Three.js">
+                </div>
+                <div class="tech-icon" data-tech="nodejs" style="left: 30%; top: 40%;">
+                    <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/nodejs/nodejs-original.svg"
+                        alt="Node.js">
+                </div>
+                <div class="tech-icon" data-tech="python" style="left: 50%; top: 32%;">
+                    <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/python/python-original.svg"
+                        alt="Python">
+                </div>
+                <div class="tech-icon" data-tech="mongodb" style="left: 70%; top: 38%;">
+                    <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/mongodb/mongodb-original.svg"
+                        alt="MongoDB">
+                </div>
+
+                <div class="tech-icon" data-tech="github" style="left: 90%; top: 34%;">
+                    <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/github/github-original.svg"
+                        alt="GitHub">
+                </div>
+
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== PROJECTS SECTION ===== -->
+    <section id="projects">
+        <h2 class="section-title">My Creations</h2>
+        <div class="projects-container">
+            <div class="project-card">
+                <div class="project-image">
+                    <div class="project-icon" id="picnova"><img src="./picnova.png" alt="" id="picnovass"></div>
+                </div>
+                <div class="project-content">
+                    <h3 class="project-title">Picnova</h3>
+                    <p class="project-description">A feature-rich web application that enables users to search, filter,
+                        and discover high-quality images. Key features include orientation/color filtering, grid/masonry
+                        layouts, image modals, and responsive design—all powered by the Unsplash API.</p>
+                    <div class="project-tags">
+                        <span class="project-tag">JavaScript</span>
+                        <span class="project-tag">Unsplash API</span>
+                        <!-- <span class="project-tag">MongoDB</span> -->
+                    </div>
+                    <a href="https://imagesearching-engine.netlify.app/" class="project-link" target="_blank">View
+                        Project</a>
+                </div>
+            </div>
+            <div class="project-card">
+                <div class="project-image">
+                    <div class="project-icon" id="game"><img src="ctp.png" alt="" id="ctpss"></div>
+                </div>
+                <div class="project-content">
+                    <h3 class="project-title">Game for college event</h3>
+                    <p class="project-description">A full Stack web-based puzzle game developed for a college event
+                        where players race against the clock to solve riddles and crack passwords across three
+                        difficulty levels. Built to test logic, speed, and problem-solving skills in an engaging,
+                        competitive format.</p>
+                    <div class="project-tags">
+                        <span class="project-tag">JavaScript</span>
+                        <span class="project-tag">Node.js</span>
+                        <span class="project-tag">MongoDB</span>
+                    </div>
+                    <a href="https://ct-p.netlify.app/" class="project-link" target="_blank">View Project →</a>
+                </div>
+            </div>
+            <div class="project-card">
+                <div class="project-image">
+                    <div class="project-icon" id="dashboard"><img src="./brightpath.png" alt="" id="dashboardss"></div>
+                </div>
+                <div class="project-content">
+                    <h3 class="project-title">Dashboard</h3>
+                    <p class="project-description">An intuitive dashboard designed for E-learning platforms, offering
+                        complete visibility into student academics. Includes class-wise analytics, syllabus progression,
+                        attendance tracking, and performance metrics in a unified interface.</p>
+                    <div class="project-tags">
+                        <span class="project-tag">Three.js</span>
+                        <span class="project-tag">WebGL</span>
+                        <span class="project-tag">JavaScript</span>
+                    </div>
+                    <a href="https://brightpathh-elearning-dashboard.netlify.app/" class="project-link"
+                        target="_blank">View Project →</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== CONTACT SECTION ===== -->
+    <section id="contact">
+        <h2 class="section-title">Send an Owl</h2>
+        <div class="contact-content">
+            <p class="contact-text">Ready to start a magical project together? Send me a message and I'll respond faster
+                than a Golden Snitch!</p>
+            <form class="contact-form">
+                <div class="form-group">
+                    <input type="text" id="name" class="form-input" placeholder=" " required>
+                    <label for="name" class="form-label">Your Name</label>
+                </div>
+                <div class="form-group">
+                    <input type="email" id="email" class="form-input" placeholder=" " required>
+                    <label for="email" class="form-label">Your Email</label>
+                </div>
+                <div class="form-group">
+                    <textarea id="message" class="form-textarea" placeholder=" " rows="5" required></textarea>
+                    <label for="message" class="form-label">Your Message</label>
+                </div>
+                <button type="submit" class="submit-btn">Send Message</button>
+            </form>
+        </div>
+    </section>
+
+    <!-- ===== FOOTER ===== -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-main">
+                <div class="footer-info">
+                    <h3>Rajdeep Deb Roy</h3>
+                    <p>Full-Stack Developer</p>
+                    <p>Committed to excellence in code quality and user experience</p>
+                </div>
+
+                <div class="footer-links">
+                    <div class="link-group">
+                        <h4>Connect</h4>
+                        <div class="social-links">
+                            <a href="https://github.com/sticktostack" class="social-link" target="_blank"
+                                title="GitHub">
+                                <img id="githublogo"
+                                    src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/github/github-original.svg"
+                                    alt="GitHub">
+                                <span>GitHub</span>
+                            </a>
+                            <a href="https://www.linkedin.com/in/rajdeep-deb-roy-92688b2aa/" class="social-link"
+                                target="_blank" title="LinkedIn">
+                                <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/linkedin/linkedin-original.svg"
+                                    alt="LinkedIn">
+                                <span>LinkedIn</span>
+                            </a>
+                            <a href="mailto:rajdeep@example.com?subject=Portfolio%20Inquiry&body=Hello%20Raj,%0A%0AI%20reviewed%20your%20portfolio%20and%20would%20like%20to%20discuss%20a%20potential%20opportunity.%0A%0APlease%20let%20me%20know%20your%20availability.%0A%0ABest%20regards,"
+                                class="social-link" title="Email">
+                                <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/google/google-original.svg"
+                                    alt="Email">
+                                <span>Email</span>
+                            </a>
+                        </div>
+                    </div>
+
+                    <div class="link-group">
+                        <h4>Navigate</h4>
+                        <a href="#hero" class="footer-nav-link">Home</a>
+                        <a href="#about" class="footer-nav-link">About</a>
+                        <a href="#skills" class="footer-nav-link">Skills</a>
+                        <a href="#projects" class="footer-nav-link">Projects</a>
+                        <a href="#contact" class="footer-nav-link">Contact</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <div class="professional-tagline">
+                    <p>Crafting digital solutions with precision and innovation</p>
+                </div>
+                <div class="copyright">
+                    <p>&copy; 2025 Rajdeep Deb Roy. All rights reserved.</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ===== THREE.JS CANVAS ===== -->
+    <canvas id="magic-canvas"></canvas>
+
+    <!-- ===== MUSIC TOGGLE ===== -->
+    <!-- <div class="music-toggle" id="musicToggle">
+        <span class="music-icon">🎵</span>
+    </div> -->
+
+    <!-- ===== BACKGROUND MUSIC ===== -->
+    <!-- <audio id="backgroundMusic" loop>
+        <source src="https://assets.codepen.io/1468070/harry-potter-theme.mp3" type="audio/mpeg">
+    </audio> -->
+
+    <script>
+        // ===== INITIALIZE GSAP SCROLLTRIGGER =====
+        gsap.registerPlugin(ScrollTrigger);
+
+        // ===== THEME TOGGLE FUNCTIONALITY =====
+        const themeToggle = document.getElementById('themeToggle');
+        const themeIcon = themeToggle.querySelector('.theme-icon');
+        const body = document.body;
+
+        themeToggle.addEventListener('click', () => {
+            body.classList.toggle('light-mode');
+            themeIcon.textContent = body.classList.contains('light-mode') ? 'Nox' : 'Lumos';
+
+            // Update 3D scene background based on theme
+            if (body.classList.contains('light-mode')) {
+                scene.background = new THREE.Color(0xB0E0E6); // Sky blue for light mode
+                scene.fog.color.set(0x87CEEB);
+            } else {
+                scene.background = null; // Dark mode background
+                scene.fog.color.set(0x0a0a1a);
+            }
+
+            // Update ground color based on theme
+            if (body.classList.contains('light-mode')) {
+                groundMaterial.color.set(0x90EE90); // Light green grass
+            } else {
+                groundMaterial.color.set(0x228B22); // Dark green grass
+            }
+
+            // Animate theme toggle button
+            gsap.to(themeToggle, {
+                rotation: 360,
+                duration: 0.5,
+                ease: "power2.out"
+            });
+        });
+
+        // ===== CUSTOM CURSOR - FIXED VERSION =====
+        const cursor = document.querySelector('.cursor');
+        const cursorTrail = document.querySelector('.cursor-trail');
+        const heroSection = document.getElementById('hero');
+        let isInHeroSection = false;
+
+        // Function to check if element is clickable
+        function isClickable(element) {
+            if (!element) return false;
+            return element.tagName === 'A' || 
+                   element.tagName === 'BUTTON' || 
+                   element.onclick != null ||
+                   element.classList.contains('clickable') ||
+                   window.getComputedStyle(element).cursor === 'pointer';
+        }
+
+        document.addEventListener('mousemove', (e) => {
+            const heroRect = heroSection.getBoundingClientRect();
+            const isInsideHero =
+                e.clientY >= heroRect.top &&
+                e.clientY <= heroRect.bottom &&
+                e.clientX >= heroRect.left &&
+                e.clientX <= heroRect.right;
+
+            // Check if hovering over clickable element
+            const hoveredElement = document.elementFromPoint(e.clientX, e.clientY);
+            const isOverClickable = isClickable(hoveredElement);
+
+            // Show/hide custom cursor based on hero section AND not over clickable elements
+            if (isInsideHero && !isOverClickable && !isInHeroSection) {
+                document.body.classList.add('hero-cursor');
+                isInHeroSection = true;
+            } else if ((!isInsideHero || isOverClickable) && isInHeroSection) {
+                document.body.classList.remove('hero-cursor');
+                isInHeroSection = false;
+            }
+
+            // Always show default cursor over clickable elements
+            if (isOverClickable) {
+                document.body.style.cursor = 'pointer';
+                cursor.style.opacity = '0';
+                cursorTrail.style.opacity = '0';
+            } else if (isInsideHero) {
+                document.body.style.cursor = 'none';
+                cursor.style.opacity = '1';
+                cursorTrail.style.opacity = '1';
+            } else {
+                document.body.style.cursor = 'auto';
+                cursor.style.opacity = '0';
+                cursorTrail.style.opacity = '0';
+            }
+
+            // Update cursor positions
+            gsap.to(cursor, {
+                x: e.clientX,
+                y: e.clientY,
+                duration: 0.1,
+                ease: "power2.out"
+            });
+
+            gsap.to(cursorTrail, {
+                x: e.clientX,
+                y: e.clientY,
+                duration: 0.2,
+                ease: "power2.out"
+            });
+        });
+
+        // Simple fix - disable custom cursor for all links
+        document.querySelectorAll('a, button, .clickable').forEach(element => {
+            element.addEventListener('mouseenter', () => {
+                document.body.classList.remove('hero-cursor');
+                cursor.style.opacity = '0';
+                cursorTrail.style.opacity = '0';
+            });
+            
+            element.addEventListener('mouseleave', (event) => {
+                const heroRect = heroSection.getBoundingClientRect();
+                const isInsideHero = 
+                    event.clientY >= heroRect.top &&
+                    event.clientY <= heroRect.bottom &&
+                    event.clientX >= heroRect.left &&
+                    event.clientX <= heroRect.right;
+                
+                if (isInsideHero) {
+                    document.body.classList.add('hero-cursor');
+                    cursor.style.opacity = '1';
+                    cursorTrail.style.opacity = '1';
+                }
+            });
+        });
+
+        // ===== SCROLL PROGRESS BAR =====
+        const scrollProgress = document.querySelector('.scroll-progress');
+        window.addEventListener('scroll', () => {
+            const windowHeight = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+            const scrolled = (window.scrollY / windowHeight) * 100;
+            scrollProgress.style.width = `${scrolled}%`;
+        });
+
+        // ===== HERO SECTION ANIMATIONS =====
+        gsap.to('.hero-title', {
+            opacity: 1,
+            duration: 1.5,
+            delay: 0.5,
+            ease: "power2.out"
+        });
+
+        gsap.to('.hero-subtitle', {
+            opacity: 1,
+            duration: 1.5,
+            delay: 1,
+            ease: "power2.out"
+        });
+
+        gsap.to('.hero-cta', {
+            opacity: 1,
+            duration: 1,
+            delay: 1.5,
+            ease: "power2.out"
+        });
+
+        // Typewriter effect for hero title
+        const title = document.getElementById('animated-title');
+        const text = title.textContent;
+        title.textContent = '';
+        let i = 0;
+        const typeWriter = () => {
+            if (i < text.length) {
+                title.textContent += text.charAt(i);
+                i++;
+                setTimeout(typeWriter, 100);
+            }
+        };
+        setTimeout(typeWriter, 500);
+
+        // ===== ACHIEVEMENT BOXES ANIMATIONS =====
+        let carouselInterval = null; // Store interval ID
+
+        gsap.to('.achievement-box', {
+            scrollTrigger: {
+                trigger: '.achievement-boxes',
+                start: 'top 80%',
+                end: 'bottom 20%',
+                toggleActions: 'play none none reverse'
+            },
+            opacity: 1,
+            y: 0,
+            duration: 1,
+            stagger: 0.2,
+            ease: "back.out(1.7)",
+            onComplete: function () {
+                startAchievementAnimations();
+            }
+        });
+
+        function startAchievementAnimations() {
+            // Animate experience counter (0 to 4+)
+            gsap.to({ count: 0 }, {
+                count: 4,
+                duration: 2,
+                ease: "power2.out",
+                onUpdate: function () {
+                    document.getElementById('experience-count').textContent = Math.floor(this.targets()[0].count) + '+';
+                }
+            });
+
+            // Animate repository counter (0 to 40+)
+            gsap.to({ count: 0 }, {
+                count: 40,
+                duration: 2.5,
+                ease: "power2.out",
+                delay: 0.5,
+                onUpdate: function () {
+                    document.getElementById('repos-count').textContent = Math.floor(this.targets()[0].count) + '+';
+                }
+            });
+
+            // Start technology carousel ONLY if not already running
+            if (!carouselInterval) {
+                startTechCarousel();
+            }
+        }
+
+        function startTechCarousel() {
+            const techItems = document.querySelectorAll('.tech-item');
+            let currentIndex = 0;
+
+            // Set first item as active initially
+            techItems[currentIndex].classList.add('active');
+
+            // Store the interval ID
+            carouselInterval = setInterval(() => {
+                // Remove active class from current item
+                techItems[currentIndex].classList.remove('active');
+
+                // Move to next item
+                currentIndex = (currentIndex + 1) % techItems.length;
+
+                // Add active class to new item
+                techItems[currentIndex].classList.add('active');
+            }, 1000);
+        }
+
+        // ===== ABOUT SECTION ANIMATIONS =====
+        gsap.to('.about-text', {
+            scrollTrigger: {
+                trigger: '.about-text',
+                start: 'top 80%',
+                end: 'bottom 20%',
+                toggleActions: 'play none none reverse'
+            },
+            opacity: 1,
+            y: 0,
+            duration: 1,
+            ease: "power2.out"
+        });
+
+        gsap.to('.about-image', {
+            scrollTrigger: {
+                trigger: '.about-image',
+                start: 'top 80%',
+                end: 'bottom 20%',
+                toggleActions: 'play none none reverse'
+            },
+            opacity: 1,
+            y: 0,
+            duration: 1,
+            ease: "power2.out"
+        });
+
+        // ===== SKILLS SECTION ANIMATIONS =====
+        gsap.to('.skill-card', {
+            scrollTrigger: {
+                trigger: '.skills-container',
+                start: 'top 70%',
+                end: 'bottom 30%',
+                toggleActions: 'play none none reverse'
+            },
+            opacity: 1,
+            y: 0,
+            duration: 0.8,
+            stagger: 0.2,
+            ease: "power2.out"
+        });
+
+        // ===== FLOATING TECH ICONS ANIMATION =====
+        gsap.to('.floating-icons-container', {
+            scrollTrigger: {
+                trigger: '.floating-icons-container',
+                start: 'top 80%',
+                end: 'bottom 20%',
+                toggleActions: 'play none none reverse'
+            },
+            onStart: animateFloatingIcons
+        });
+
+        function animateFloatingIcons() {
+            const icons = gsap.utils.toArray('.tech-icon');
+
+            icons.forEach((icon, index) => {
+                gsap.to(icon, {
+                    opacity: 1,
+                    scale: 1,
+                    duration: 1,
+                    delay: index * 0.1,
+                    ease: "back.out(1.7)"
+                });
+
+                // Add floating animation
+                gsap.to(icon, {
+                    y: "+=12",
+                    rotation: "+=4",
+                    duration: 1,
+                    repeat: -1,
+                    yoyo: true,
+                    ease: "sine.inOut",
+                    delay: index * 0.05
+                });
+            });
+        }
+
+        // ===== PROJECTS SECTION ANIMATIONS =====
+        gsap.to('.project-card', {
+            scrollTrigger: {
+                trigger: '.projects-container',
+                start: 'top 70%',
+                end: 'bottom 30%',
+                toggleActions: 'play none none reverse'
+            },
+            opacity: 1,
+            y: 0,
+            duration: 0.8,
+            stagger: 0.2,
+            ease: "power2.out"
+        });
+
+        // ===== CONTACT SECTION ANIMATIONS =====
+        gsap.to('.contact-text', {
+            scrollTrigger: {
+                trigger: '.contact-text',
+                start: 'top 80%',
+                end: 'bottom 20%',
+                toggleActions: 'play none none reverse'
+            },
+            opacity: 1,
+            y: 0,
+            duration: 1,
+            ease: "power2.out"
+        });
+
+        gsap.to('.contact-form', {
+            scrollTrigger: {
+                trigger: '.contact-form',
+                start: 'top 80%',
+                end: 'bottom 20%',
+                toggleActions: 'play none none reverse'
+            },
+            opacity: 1,
+            y: 0,
+            duration: 1,
+            ease: "power2.out"
+        });
+
+        // ===== THREE.JS 3D SCENE =====
+        const canvas = document.getElementById('magic-canvas');
+        const scene = new THREE.Scene();
+        const camera = new THREE.PerspectiveCamera(75, window.innerWidth / window.innerHeight, 0.1, 1000);
+        const renderer = new THREE.WebGLRenderer({
+            canvas: canvas,
+            alpha: true,
+            antialias: true
+        });
+
+        renderer.setSize(window.innerWidth, window.innerHeight);
+        renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+        renderer.shadowMap.enabled = true;
+        renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+
+        // Add fog for magical atmosphere
+        scene.fog = new THREE.FogExp2(0x0a0a1a, 0.02);
+
+        // Lighting setup
+        const ambientLight = new THREE.AmbientLight(0x404040, 0.3);
+        scene.add(ambientLight);
+
+        const moonLight = new THREE.DirectionalLight(0x8f5eff, 0.5);
+        moonLight.position.set(10, 10, 5);
+        moonLight.castShadow = true;
+        moonLight.shadow.mapSize.width = 2048;
+        moonLight.shadow.mapSize.height = 2048;
+        scene.add(moonLight);
+
+        // Golden window lights with flicker effect
+        const windowLights = [];
+        for (let i = 0; i < 20; i++) {
+            const light = new THREE.PointLight(0xd4af37, 0.8, 10);
+            light.position.set(
+                (Math.random() - 0.5) * 30,
+                Math.random() * 10 + 2,
+                (Math.random() - 0.5) * 30
+            );
+            scene.add(light);
+            windowLights.push(light);
+
+            // Add flickering animation
+            gsap.to(light, {
+                intensity: Math.random() * 0.5 + 0.5,
+                duration: Math.random() * 2 + 1,
+                repeat: -1,
+                yoyo: true,
+                ease: "sine.inOut"
+            });
+        }
+
+        // Create Hogwarts-inspired castle
+        function createCastle() {
+            const castleGroup = new THREE.Group();
+
+            // Main tower
+            const mainTowerGeometry = new THREE.CylinderGeometry(2, 3, 15, 8);
+            const mainTowerMaterial = new THREE.MeshStandardMaterial({
+                color: 0x3a3a3a,
+                roughness: 0.8,
+                metalness: 0.2
+            });
+            const mainTower = new THREE.Mesh(mainTowerGeometry, mainTowerMaterial);
+            mainTower.position.y = 7.5;
+            mainTower.castShadow = true;
+            castleGroup.add(mainTower);
+
+            // Tower top
+            const towerTopGeometry = new THREE.ConeGeometry(2.5, 4, 8);
+            const towerTopMaterial = new THREE.MeshStandardMaterial({
+                color: 0x2a2a2a,
+                roughness: 0.7,
+                metalness: 0.3
+            });
+            const towerTop = new THREE.Mesh(towerTopGeometry, towerTopMaterial);
+            towerTop.position.y = 15;
+            towerTop.castShadow = true;
+            castleGroup.add(towerTop);
+
+            // Smaller surrounding towers
+            for (let i = 0; i < 4; i++) {
+                const angle = (i / 4) * Math.PI * 2;
+                const radius = 8;
+
+                const towerGeometry = new THREE.CylinderGeometry(1, 1.5, 10, 6);
+                const towerMaterial = new THREE.MeshStandardMaterial({
+                    color: 0x4a4a4a,
+                    roughness: 0.8,
+                    metalness: 0.2
+                });
+                const tower = new THREE.Mesh(towerGeometry, towerMaterial);
+                tower.position.set(
+                    Math.cos(angle) * radius,
+                    5,
+                    Math.sin(angle) * radius
+                );
+                tower.castShadow = true;
+                castleGroup.add(tower);
+
+                // Tower tops
+                const smallTowerTopGeometry = new THREE.ConeGeometry(1.5, 3, 6);
+                const smallTowerTopMaterial = new THREE.MeshStandardMaterial({
+                    color: 0x3a3a3a,
+                    roughness: 0.7,
+                    metalness: 0.3
+                });
+                const smallTowerTop = new THREE.Mesh(smallTowerTopGeometry, smallTowerTopMaterial);
+                smallTowerTop.position.set(
+                    Math.cos(angle) * radius,
+                    12,
+                    Math.sin(angle) * radius
+                );
+                smallTowerTop.castShadow = true;
+                castleGroup.add(smallTowerTop);
+            }
+
+            // Castle walls
+            const wallGeometry = new THREE.BoxGeometry(25, 5, 1);
+            const wallMaterial = new THREE.MeshStandardMaterial({
+                color: 0x5a5a5a,
+                roughness: 0.9,
+                metalness: 0.1
+            });
+
+            for (let i = 0; i < 4; i++) {
+                const wall = new THREE.Mesh(wallGeometry, wallMaterial);
+                wall.position.y = 2.5;
+                wall.rotation.y = (i / 4) * Math.PI * 2;
+                wall.castShadow = true;
+                castleGroup.add(wall);
+            }
+
+            scene.add(castleGroup);
+            return castleGroup;
+        }
+
+        const castle = createCastle();
+
+        // Create terrain/ground
+        const groundGeometry = new THREE.PlaneGeometry(100, 100, 20, 20);
+        groundGeometry.rotateX(-Math.PI / 2);
+
+        // Add terrain variation
+        const vertices = groundGeometry.attributes.position.array;
+        for (let i = 0; i < vertices.length; i += 3) {
+            const x = vertices[i];
+            const z = vertices[i + 2];
+            const distance = Math.sqrt(x * x + z * z);
+            vertices[i + 1] = Math.sin(distance * 0.1) * 2;
+        }
+        groundGeometry.computeVertexNormals();
+
+        const groundMaterial = new THREE.MeshStandardMaterial({
+            color: 0x00FF7F,
+            roughness: 1,
+            metalness: 0.1
+        });
+        const ground = new THREE.Mesh(groundGeometry, groundMaterial);
+        ground.receiveShadow = true;
+        scene.add(ground);
+
+        // Create background mountains
+        function createMountains() {
+            const mountainGroup = new THREE.Group();
+
+            for (let i = 0; i < 8; i++) {
+                const mountainGeometry = new THREE.ConeGeometry(
+                    Math.random() * 10 + 5,
+                    Math.random() * 20 + 10,
+                    4
+                );
+                const mountainMaterial = new THREE.MeshStandardMaterial({
+                    color: 0x1a1a1a,
+                    roughness: 0.9,
+                    metalness: 0
+                });
+                const mountain = new THREE.Mesh(mountainGeometry, mountainMaterial);
+
+                const angle = (i / 8) * Math.PI * 2;
+                const distance = 40 + Math.random() * 20;
+                mountain.position.set(
+                    Math.cos(angle) * distance,
+                    -5,
+                    Math.sin(angle) * distance
+                );
+                mountain.rotation.y = Math.random() * Math.PI;
+                mountain.castShadow = true;
+                mountainGroup.add(mountain);
+            }
+
+            scene.add(mountainGroup);
+            return mountainGroup;
+        }
+
+        const mountains = createMountains();
+
+        // Magical particle system
+        const particlesGeometry = new THREE.BufferGeometry();
+        const particlesCount = 10000;
+
+        const posArray = new Float32Array(particlesCount * 3);
+        const colorArray = new Float32Array(particlesCount * 3);
+        const sizeArray = new Float32Array(particlesCount);
+
+        for (let i = 0; i < particlesCount * 3; i += 3) {
+            const radius = 20 + Math.random() * 17;
+            const theta = Math.random() * Math.PI * 2;
+            const phi = Math.acos(2 * Math.random() - 1);
+
+            posArray[i] = radius * Math.sin(phi) * Math.cos(theta);
+            posArray[i + 1] = radius * Math.sin(phi) * Math.sin(theta);
+            posArray[i + 2] = radius * Math.cos(phi);
+
+            // Gold and white particles
+            const colorChoice = Math.random();
+            if (colorChoice < 0.7) {
+                colorArray[i] = 0.85;     // Gold R
+                colorArray[i + 1] = 0.65; // Gold G
+                colorArray[i + 2] = 0.15; // Gold B
+            } else {
+                colorArray[i] = 1.0;      // White R
+                colorArray[i + 1] = 1.0;  // White G
+                colorArray[i + 2] = 1.0;  // White B
+            }
+
+            sizeArray[i / 3] = Math.random() * 0.08 + 0.02;
+        }
+
+        particlesGeometry.setAttribute('position', new THREE.BufferAttribute(posArray, 3));
+        particlesGeometry.setAttribute('color', new THREE.BufferAttribute(colorArray, 3));
+        particlesGeometry.setAttribute('size', new THREE.BufferAttribute(sizeArray, 1));
+
+        const particlesMaterial = new THREE.PointsMaterial({
+            size: 0.05,
+            vertexColors: true,
+            transparent: true,
+            opacity: 0.8,
+            blending: THREE.AdditiveBlending,
+            sizeAttenuation: true
+        });
+
+        const particlesMesh = new THREE.Points(particlesGeometry, particlesMaterial);
+        scene.add(particlesMesh);
+
+        // 3D cursor particle
+        const cursorGeometry = new THREE.SphereGeometry(0.2, 16, 16);
+        const cursor3DMaterial = new THREE.MeshBasicMaterial({
+            color: 0xd4af37,
+            transparent: true,
+            opacity: 0.8
+        });
+        const cursorParticle = new THREE.Mesh(cursorGeometry, cursor3DMaterial);
+        scene.add(cursorParticle);
+
+        // Cursor trail particles
+        const trailParticles = [];
+        const trailGeometry = new THREE.SphereGeometry(0.05, 8, 8);
+        const trail3DMaterial = new THREE.MeshBasicMaterial({
+            color: 0x8f5eff,
+            transparent: true,
+            opacity: 0.6
+        });
+
+        for (let i = 0; i < 10; i++) {
+            const trailParticle = new THREE.Mesh(trailGeometry, trail3DMaterial);
+            trailParticle.visible = false;
+            scene.add(trailParticle);
+            trailParticles.push({
+                mesh: trailParticle,
+                life: 0
+            });
+        }
+
+        let trailIndex = 0;
+        camera.position.set(0, 10, 25);
+
+        // Mouse movement for 3D scene interaction
+        let mouseX = 0;
+        let mouseY = 0;
+        let targetX = 0;
+        let targetY = 0;
+
+        document.addEventListener('mousemove', (event) => {
+            targetX = (event.clientX / window.innerWidth - 0.5) * 2;
+            targetY = -(event.clientY / window.innerHeight - 0.5) * 2;
+        });
+
+        // ===== MAIN ANIMATION LOOP =====
+        const clock = new THREE.Clock();
+
+        const animate = () => {
+            const elapsedTime = clock.getElapsedTime();
+
+            // Smooth mouse movement
+            mouseX += (targetX - mouseX) * 0.05;
+            mouseY += (targetY - mouseY) * 0.05;
+
+            // Camera movement - orbiting around castle
+            camera.position.x = Math.sin(elapsedTime * 0.1) * 25 + mouseX * 15;
+            camera.position.z = Math.cos(elapsedTime * 0.1) * 25 + mouseY * 15;
+            camera.position.y = 10 + Math.sin(elapsedTime * 0.2) * 2;
+            camera.lookAt(0, 5, 0);
+
+            // Update particles
+            particlesMesh.rotation.y = elapsedTime * 0.02;
+
+            // Update 3D cursor position
+            const vector = new THREE.Vector3(
+                (mouseX * 10),
+                (mouseY * 10),
+                5
+            );
+            vector.unproject(camera);
+            const dir = vector.sub(camera.position).normalize();
+            const distance = -camera.position.z / dir.z;
+            const pos = camera.position.clone().add(dir.multiplyScalar(distance));
+            cursorParticle.position.copy(pos);
+
+            // Update cursor trail
+            if (elapsedTime % 0.05 < 0.01) {
+                const trailParticle = trailParticles[trailIndex];
+                trailParticle.mesh.position.copy(pos);
+                trailParticle.mesh.visible = true;
+                trailParticle.life = 1.0;
+                trailIndex = (trailIndex + 1) % trailParticles.length;
+            }
+
+            // Fade trail particles
+            trailParticles.forEach(particle => {
+                if (particle.life > 0) {
+                    particle.life -= 0.02;
+                    particle.mesh.material.opacity = particle.life * 0.6;
+                    if (particle.life <= 0) {
+                        particle.mesh.visible = false;
+                    }
+                }
+            });
+
+            // Subtle castle rotation
+            castle.rotation.y = elapsedTime * 0.01;
+
+            renderer.render(scene, camera);
+            window.requestAnimationFrame(animate);
+        };
+
+        animate();
+
+        // Handle window resize
+        window.addEventListener('resize', () => {
+            camera.aspect = window.innerWidth / window.innerHeight;
+            camera.updateProjectionMatrix();
+            renderer.setSize(window.innerWidth, window.innerHeight);
+        });
+
+        // ===== MUSIC TOGGLE FUNCTIONALITY =====
+        const musicToggle = document.getElementById('musicToggle');
+        const backgroundMusic = document.getElementById('backgroundMusic');
+        let musicPlaying = false;
+
+        if (musicToggle) {
+            musicToggle.addEventListener('click', () => {
+                if (musicPlaying) {
+                    backgroundMusic.pause();
+                    musicToggle.innerHTML = '<span class="music-icon">🔇</span>';
+                } else {
+                    backgroundMusic.play().catch(e => {
+                        console.log("Audio play failed:", e);
+                    });
+                    musicToggle.innerHTML = '<span class="music-icon">🎵</span>';
+                }
+                musicPlaying = !musicPlaying;
+
+                gsap.to(musicToggle, {
+                    rotation: 360,
+                    duration: 0.5,
+                    ease: "power2.out"
+                });
+            });
+        }
+
+        // ===== CONTACT FORM SUBMISSION =====
+        const contactForm = document.querySelector('.contact-form');
+        contactForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+
+            const name = document.getElementById('name').value;
+            const email = document.getElementById('email').value;
+            const message = document.getElementById('message').value;
+
+            if (name && email && message) {
+                // Success animation
+                gsap.to('.submit-btn', {
+                    backgroundColor: 'var(--gold)',
+                    color: 'var(--bg-dark)',
+                    duration: 0.3,
+                    onComplete: () => {
+                        setTimeout(() => {
+                            gsap.to('.submit-btn', {
+                                backgroundColor: 'transparent',
+                                color: 'var(--gold)',
+                                duration: 0.3
+                            });
+                        }, 1000);
+                    }
+                });
+
+                contactForm.reset();
+                alert('Your message has been sent! I\'ll respond as soon as possible.');
+            }
+        });
+    </script>
+</body>
+
+</html>
